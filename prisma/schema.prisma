@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id             Int    @id @default(autoincrement())
+  organizationId Int
+  role           String
+}
+
+model Issue {
+  id             Int        @id @default(autoincrement())
+  title          String
+  description    String?
+  status         String
+  assigneeId     Int?
+  organizationId Int
+  activities     Activity[]
+}
+
+model Activity {
+  id        Int      @id @default(autoincrement())
+  issueId   Int
+  action    String
+  createdAt DateTime @default(now())
+  issue     Issue    @relation(fields: [issueId], references: [id])
+}
